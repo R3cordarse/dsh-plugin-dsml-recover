@@ -127,12 +127,19 @@ pnpm publish --access public --no-git-checks --registry=https://registry.npmjs.o
 
 ### GitHub Actions 自动发布
 
-1. 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 新建 secret
-   `NPM_TOKEN`，值为 npmjs 的 Automation token（或带 Bypass 2FA 的 Granular token）。
-2. 推送版本 tag（例如 `git tag v1.0.0 && git push origin v1.0.0`），或在 Actions
-   页面手动运行 **Publish to npm** workflow。
+使用 npm Trusted Publishing（OIDC，无需 `NPM_TOKEN` secret）：
 
-workflow 会先跑测试，再执行 `npm publish --access public --provenance`。
+1. 在 npmjs 打开 `dsh-plugin-dsml-recover` 的 **Settings → Trusted Publisher**，
+   选择 GitHub Actions，填写：
+   - Owner：`R3cordarse`
+   - Repository：`dsh-plugin-dsml-recover`
+   - Workflow filename：`publish.yml`
+   - Environment：留空
+2. 推送 `main`（或在 Actions 页面手动运行 **Publish to npm** workflow）。
+
+workflow 会检查当前 `package.json` 版本是否已发布；未发布时执行
+`npm publish --provenance --access public --registry=https://registry.npmjs.org/`。
+发布前会通过 `prepublishOnly` 自动运行测试。
 
 ## 与 OpenCode 版本的差异
 

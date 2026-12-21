@@ -2,32 +2,55 @@ name: Publish to npm
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  id-token: write
+concurrency:
+  group: publish-npm-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: npm test
-
   publish:
-    needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          package-manager-cache: false
+
+      - name: Ensure npm supports trusted publishing
+        run: npm install -g npm@latest
+
+      - name: Check whether this version is already on npm
+        id: version
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view "$NAME@$VERSION" version --registry=https://registry.npmjs.org/ >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "package_exists=true" >> "$GITHUB_OUTPUT"
+            echo "$NAME@$VERSION is already on npm; skipping publish."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            if NAME="$NAME" node -e "fetch('https://registry.npmjs.org/' + encodeURIComponent(process.env.NAME)).then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"; then
+              echo "package_exists=true" >> "$GITHUB_OUTPUT"
+              echo "$NAME@$VERSION is not on npm yet; it will be published."
+            else
+              echo "package_exists=false" >> "$GITHUB_OUTPUT"
+              echo "::notice::$NAME is not on npm yet. Publish version $VERSION once manually, then configure a Trusted Publisher for this repository and workflow."
+            fi
+          fi
+
+      - name: Publish to npm
+        if: steps.version.outputs.published == 'false' && steps.version.outputs.package_exists == 'true'
+        run: npm publish --provenance --access public --registry=https://registry.npmjs.org/
