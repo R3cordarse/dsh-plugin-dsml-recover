@@ -113,9 +113,26 @@ pnpm test
 
 ## 发布
 
-推送 `v*` tag（或手动运行 **Publish to npm** workflow）会先跑测试，再执行
-`npm publish --access public --provenance`。仓库需配置 Actions secret
-`NPM_TOKEN`（npmjs automation/granular publish token）。
+### 手动发布
+
+```bash
+pnpm login --registry=https://registry.npmjs.org
+pnpm test
+pnpm publish --access public --no-git-checks --registry=https://registry.npmjs.org
+```
+
+账号开启 2FA（`auth-and-writes`）时，交互终端会提示 OTP 或打开浏览器验证；也可以
+先在 npmjs 创建一个 **Automation** 或带 **Bypass 2FA** 的 Granular publish token，
+写入本地认证配置后免验证码发布。
+
+### GitHub Actions 自动发布
+
+1. 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 新建 secret
+   `NPM_TOKEN`，值为 npmjs 的 Automation token（或带 Bypass 2FA 的 Granular token）。
+2. 推送版本 tag（例如 `git tag v1.0.0 && git push origin v1.0.0`），或在 Actions
+   页面手动运行 **Publish to npm** workflow。
+
+workflow 会先跑测试，再执行 `npm publish --access public --provenance`。
 
 ## 与 OpenCode 版本的差异
 
