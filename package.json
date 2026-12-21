@@ -1,0 +1,58 @@
+{
+  "name": "dsh-plugin-dsml-recover",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "DeepSeek Harness plugin that recovers DeepSeek DSML tool calls leaked as assistant text",
+  "author": "R3cordarse",
+  "contributors": [
+    "bendtherules (original project: opencode-plugin-dsml-fix)",
+    "frank321 (opencode-plugin-dsml-recover)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/R3cordarse/dsh-plugin-dsml-recover.git"
+  },
+  "homepage": "https://github.com/R3cordarse/dsh-plugin-dsml-recover#readme",
+  "bugs": {
+    "url": "https://github.com/R3cordarse/dsh-plugin-dsml-recover/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "dsh": "^0.3.0-alpha.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "prepublishOnly": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "dsml",
+    "tool-calls"
+  ]
+}

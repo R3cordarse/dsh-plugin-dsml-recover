@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSML tool-call recovery",
+    "description": "Recovers leaked DeepSeek DSML tool calls from assistant text, sanitizes replayed history, and wakes stalled or looping turns. Provider scope defaults to all providers; configure parse, history, responseFix, retry, loopGuard, debug, and capture options in the plugin config."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSML 工具调用恢复",
+    "description": "从助手文本中恢复泄漏的 DeepSeek DSML 工具调用，清理重放历史，并在会话卡住或循环复读时唤醒。provider 范围默认覆盖所有 provider；可在插件配置中设置 parse、history、responseFix、retry、loopGuard、debug、capture 等选项。"
+  }
+}

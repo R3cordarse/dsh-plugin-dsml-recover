@@ -1,0 +1,4 @@
+- insert:
+    - id: dsml-recover
+      name: 'dsh-plugin-dsml-recover'
+      config: {}
