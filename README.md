@@ -1,5 +1,8 @@
 # dsh-plugin-dsml-recover
 
+[![CI](https://github.com/R3cordarse/dsh-plugin-dsml-recover/actions/workflows/ci.yml/badge.svg)](https://github.com/R3cordarse/dsh-plugin-dsml-recover/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/dsh-plugin-dsml-recover)](https://www.npmjs.com/package/dsh-plugin-dsml-recover)
+
 Recovers DeepSeek DSML tool calls that leak into assistant text. A DeepSeek
 Harness (DSH) Host plugin migrated from
 [`opencode-plugin-dsml-recover`](https://github.com/frank321/opencode-plugin-dsml-recover)
@@ -20,21 +23,15 @@ v1.2.0.
 5. **打破复读循环**（`loopGuard`，默认关闭）：折叠退化重复文本并发送
    action-demand 唤醒。
 
-DSH 实测与实现映射见 [`docs/MIGRATION.md`](./docs/MIGRATION.md)，语法目录见
+DSH 实现映射见 [`docs/MIGRATION.md`](./docs/MIGRATION.md)，语法目录见
 [`docs/PATTERNS.md`](./docs/PATTERNS.md)。
 
-## 安装（手动）
+## 安装
 
-本地目录包，无需构建、无需 `node_modules`。在 DSH GUI 的 **Plugins** 页面使用
-**Add plugin** 添加本地目录（或让 `plugin_manager` 以该目录为 `target` 调用
-`install_bundle`）：
-
-```text
-/home/wsl1/pi-cwd-20260720/dsml-fix/dsh-plugin-dsml-recover
-```
-
-安装后插件行 id 为 `dsml-recover`，默认配置即可工作。建议在新会话中验证，并在
-**Plugins** 中确认该行已启用。
+在 DSH GUI 的 **Plugins** 页面使用 **Add plugin** 安装包名
+`dsh-plugin-dsml-recover`（或让 `plugin_manager` 以该包名为 `target` 调用
+`install_bundle`）。安装后插件行 id 为 `dsml-recover`，默认配置即可工作；建议在
+新会话中验证，并在 **Plugins** 中确认该行已启用。
 
 ## 配置
 
@@ -108,11 +105,17 @@ DSH 实测与实现映射见 [`docs/MIGRATION.md`](./docs/MIGRATION.md)，语法
 ## 开发与测试
 
 ```bash
-node --test test/*.test.js
+pnpm test
 ```
 
 测试覆盖解析语法、流式 chunk 状态机、历史清理、nudge/唤醒决策、loopGuard 与 9 个
 真实泄漏形态 golden fixture（共 63 项，全部通过）。
+
+## 发布
+
+推送 `v*` tag（或手动运行 **Publish to npm** workflow）会先跑测试，再执行
+`npm publish --access public --provenance`。仓库需配置 Actions secret
+`NPM_TOKEN`（npmjs automation/granular publish token）。
 
 ## 与 OpenCode 版本的差异
 
