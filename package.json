@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-dsml-recover",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "license": "MIT",
   "description": "DeepSeek Harness plugin that recovers DeepSeek DSML tool calls leaked as assistant text",
@@ -20,9 +20,6 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
-  },
-  "engines": {
-    "dsh": "^0.3.0-alpha.1"
   },
   "exports": {
     ".": "./index.js",
