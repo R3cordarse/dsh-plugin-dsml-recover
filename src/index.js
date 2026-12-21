@@ -39,6 +39,9 @@ const PLUGIN_ID = "dsml"
 
 export const name = PLUGIN_ID
 
+/** DSH service dependencies: re-dispatching a sanitized request needs ctx.llm. */
+export const inject = ["llm"]
+
 /** Synthetic user message carrying a wake/correction (fresh durable identity). */
 function syntheticUserMessage(text) {
   return {

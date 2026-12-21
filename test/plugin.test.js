@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { apply } from "../src/index.js"
+import { apply, inject } from "../src/index.js"
 import { block, invoke, param, tag } from "./fixtures.js"
 
 function createFakeCtx(adapterChunks) {
@@ -78,6 +78,10 @@ test("apply wires llm/stream: sanitizes history and recovers live calls", async 
   assert.equal(calls[0].block.name, "bash")
   const finish = events.find((e) => e.type === "finish")
   assert.equal(finish.reason.kind, "tool-calls")
+})
+
+test("plugin declares the DSH llm service injection", () => {
+  assert.deepEqual(inject, ["llm"])
 })
 
 test("provider out of scope passes through untouched", async () => {
